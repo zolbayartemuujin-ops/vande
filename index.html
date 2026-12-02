@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON RUNNER — Night City Drive</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080713;color:#eee7ff;font-family:ui-monospace,Consolas,monospace;display:flex;justify-content:center;padding:22px}
+main{width:min(900px,100%)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.kicker{font-size:10px;letter-spacing:.3em;color:#bba0f9}.title{font-size:24px;font-weight:900}.pink{color:#ff66d8;text-shadow:0 0 15px #ed32bd}
+.screen{position:relative;background:#090817;border:1px solid #6d43a3;border-radius:12px;overflow:hidden}
+canvas{width:100%;height:auto;display:block;touch-action:none}
+.hud{position:absolute;inset:10px 10px auto;display:flex;justify-content:space-between;pointer-events:none;font-size:11px;text-shadow:0 2px 4px black}
+.stat{background:#100b23dc;border:1px solid #7047a3;padding:7px 9px;border-radius:7px}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;background:#080817eF}
+.panel{max-width:390px}.overlay h1{font-size:clamp(34px,7vw,54px);line-height:.95;margin:12px 0;font-style:italic}
+button{background:#211438;border:1px solid #9c56c7;border-radius:8px;padding:11px 15px;font-weight:800;color:white;cursor:pointer}
+button:active{transform:scale(.97)}.hot{background:linear-gradient(100deg,#9136b9,#e43d9f);border:0}
+.muted{color:#b7a7ca;font-size:11px;line-height:1.7}
+.controls{display:flex;justify-content:center;gap:10px;margin:12px 0}.controls button{min-width:70px;min-height:46px}
+.info{background:#130d23;border:1px solid #49305d;border-radius:9px;padding:12px;font-size:12px;margin-top:12px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:520px){body{padding:10px}.title{font-size:19px}.controls button{min-width:60px}}
+</style>
+</head>
+<body><main>
+<header><div><div class="kicker">NIGHT CITY · 2077</div><div class="title">NEON <span class="pink">RUNNER</span></div></div><div style="text-align:right;font-size:11px;color:#bba0ca">BEST DISTANCE<br><b id="best" style="font-size:18px;color:white">0</b> m</div></header>
+<div class="screen">
+<canvas id="game" width="800" height="480" aria-label="Cyberpunk driving game"></canvas>
+<div class="hud"><div class="stat">DISTANCE <b id="dist">0</b> m<br>CREDITS <b id="coins">0</b></div><div class="stat" style="text-align:right">SPEED <b id="speed">0</b> km/h<br>HULL <b id="hp">100</b>%</div></div>
+<div class="overlay" id="overlay"><div class="panel"><div class="kicker">WELCOME TO THE AFTERLIFE</div><h1 class="pink">NEON<br>RUNNER</h1><p>The city never sleeps. Neither does the highway.</p><p class="muted">Drive through a futuristic neon metropolis. Dodge traffic, collect credits, activate your nitro and survive the endless highway.</p><button class="hot" id="start" style="width:100%;margin-top:12px">START ENGINE ⚡</button><p class="muted">A / D or ← / → to steer · W / ↑ to boost</p></div></div>
+</div>
+<div class="controls"><button id="left">◀ LEFT</button><button class="hot" id="boost">⚡ NITRO</button><button id="right">RIGHT ▶</button></div>
+<footer><span class="muted">Desktop and mobile controls supported</span><button id="sound">♫ SOUND: OFF</button></footer>
+<div class="info"><b style="color:#e58dff">YOUR JOB</b><p class="muted">You're a street racer running illegal deliveries across the neon highways. Earn credits, dodge corporate security and keep your ride in one piece.</p></div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),c=$('game'),ctx=c.getContext('2d'),W=800,H=480;
+let mode='menu',last=0,t=0,distance=0,credits=0,hp=100,best=0,spd=230,playerX=400,objects=[],particles=[],keys={},spawn=0,nitro=0,flash=0,sound=false,audio=null;
+try{best=+localStorage.getItem('neonRunnerBest')||0}catch(e){}$('best').textContent=best;
+const road={left:170,right:630};
+let buildings=Array.from({length:18},(_,i)=>({x:i*55,y:Math.random()*85,w:35+Math.random()*23,h:90+Math.random()*110,seed:i}));
+function beep(f=400,d=.08,type='sine'){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.value=.035;o.connect(g);g.connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.stop(audio.currentTime+d)}catch(e){}}
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
+function line(x,y,x2,y2,col,w=2){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke()}
+function text(s,x,y,size,col,align='left'){ctx.font=`bold ${size}px monospace`;ctx.textAlign=align;ctx.fillStyle=col;ctx.fillText(s,x,y)}
+function start(){mode='run';t=0;distance=0;credits=0;hp=100;spd=230;playerX=400;objects=[];particles=[];spawn=.6;nitro=0;flash=0;$('overlay').style.display='none';beep(160,.3,'sawtooth');hud()}
+function hud(){$('dist').textContent=Math.floor(distance);$('coins').textContent=credits;$('speed').textContent=Math.floor(spd*(nitro>0?1.5:1)*.7);$('hp').textContent=Math.max(0,Math.floor(hp))}
+function particle(x,y,col,n=12){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*220,vy:(Math.random()-.5)*220,life:.3+Math.random()*.7,col})}
+function car(x,y,col,player=false){
+ ctx.save();ctx.translate(x,y);ctx.shadowBlur=player?18:8;ctx.shadowColor=player?'#ff42c9':col;
+ rect(-25,-45,50,85,col);rect(-20,-52,40,20,player?'#f17bd6':'#9bc8f2');rect(-16,-46,32,13,'#25203d');rect(-20,15,40,20,player?'#c42b92':'#433f64');rect(-29,-35,5,23,'#ff70de');rect(24,-35,5,23,'#ff70de');rect(-18,37,10,9,'#fff2a6');rect(9,37,10,9,'#fff2a6');
+ if(player){rect(-9,-20,18,5,'#9ffaff');rect(-9,3,18,4,'#ff9de3')}ctx.restore();
+}
+function background(){
+ let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a0920');g.addColorStop(.5,'#17132c');g.addColorStop(1,'#090916');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ buildings.forEach(b=>{let x=b.x-(t*spd*.10%1000);if(x<-80)x+=1050;rect(x,160-b.h,b.w,b.h,'#16132b');for(let yy=175-b.h;yy<150;yy+=17)for(let xx=x+6;xx<x+b.w-5;xx+=12)if((xx+yy+b.seed)%3>1)rect(xx,yy,5,7,b.seed%2?'#61366e':'#26516b')});
+ text('NIGHT CITY',55,105,18,'#d85bc8');text('ARASAKA',645,85,14,'#ef547f');
+ rect(road.left,0,road.right-road.left,H,'#171321');rect(road.left-5,0,5,H,'#df49c5');rect(road.right,0,5,H,'#51b9f4');
+ let offset=(t*spd*.8)%90;for(let y=-90+offset;y<H;y+=90){line(road.left+153,y,road.left+153,y+43,'#6a527b',4);line(road.left+307,y,road.left+307,y+43,'#6a527b',4)}
+ for(let y=-40+offset*1.5;y<H;y+=100){rect(road.left-38,y,18,5,'#e949b8');rect(road.right+20,y+25,15,4,'#38bfea')}
+}
+function draw(){background();objects.forEach(o=>{if(o.type==='coin'){ctx.save();ctx.shadowBlur=17;ctx.shadowColor='#ffdf52';ctx.fillStyle='#ffe26a';ctx.beginPath();ctx.arc(o.x,o.y,12,0,Math.PI*2);ctx.fill();ctx.restore();text('¢',o.x,o.y+4,13,'#63422a','center')}else car(o.x,o.y,o.col)});
+ if(mode!=='menu'){car(playerX,385,'#e33d9e',true);if(nitro>0){ctx.globalAlpha=.7;for(let i=0;i<4;i++)rect(playerX-18+i*11,430,5,Math.random()*24+14,'#56eaff');ctx.globalAlpha=1}}
+ particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);rect(p.x,p.y,4,4,p.col)});ctx.globalAlpha=1;
+ if(flash>0){ctx.fillStyle=`rgba(255,20,80,${flash*.35})`;ctx.fillRect(0,0,W,H)}
+}
+function collision(a,b){return Math.abs(a.x-b.x)<43&&Math.abs(a.y-b.y)<60}
+function end(){mode='over';let d=Math.floor(distance);if(d>best){best=d;try{localStorage.setItem('neonRunnerBest',best)}catch(e){}}$('best').textContent=best;$('overlay').style.display='flex';$('overlay').innerHTML=`<div class="panel"><div class="kicker">VEHICLE DESTROYED</div><h1 class="pink">FLATLINED.</h1><p>Night City wins another race.</p><div style="margin:22px 0;display:flex;justify-content:center;gap:35px"><div>DISTANCE<br><b style="font-size:24px">${d}m</b></div><div>CREDITS<br><b style="font-size:24px">${credits}</b></div></div><button class="hot" style="width:100%" id="again">RESTART ENGINE ↻</button><p class="muted">BEST DISTANCE: ${best}m</p></div>`;$('again').onclick=start}
+function update(dt){
+ if(mode!=='run')return;t+=dt;distance+=spd*dt/16;spd=Math.min(520,230+distance*.10);nitro=Math.max(0,nitro-dt);flash=Math.max(0,flash-dt*2);
+ let dir=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0);playerX=Math.max(road.left+37,Math.min(road.right-37,playerX+dir*380*dt));if(keys.ArrowUp||keys.w)nitro=Math.max(nitro,.08);
+ spawn-=dt;if(spawn<=0){let lane=[road.left+75,road.left+230,road.left+385][Math.floor(Math.random()*3)];objects.push({type:Math.random()<.23?'coin':'car',x:lane,y:-65,col:['#6a7cba','#d04f88','#4c9f9d'][Math.floor(Math.random()*3)]});spawn=Math.max(.38,.9-distance*.0005)+Math.random()*.3}
+ let speed=spd*(nitro>0?1.45:1);objects.forEach(o=>{o.y+=speed*dt*1.3;if(o.type==='coin'&&collision({x:playerX,y:385},o)){o.got=true;credits+=10;particle(o.x,o.y,'#ffe25b',8);beep(850,.07)}else if(o.type==='car'&&collision({x:playerX,y:385},o)&&!o.hit){o.hit=true;hp-=25;flash=.6;particle(playerX,385,'#ff547d',18);beep(110,.3,'sawtooth');playerX+=(playerX<o.x?-45:45);o.got=true;if(hp<=0)end()}});
+ objects=objects.filter(o=>o.y<H+80&&!o.got);particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt*2});particles=particles.filter(p=>p.life>0);hud();
+}
+function loop(ts){let dt=Math.min((ts-last)/1000||0,.04);last=ts;update(dt);draw();requestAnimationFrame(loop)}
+window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key==='Enter'&&mode!=='run')start()});window.addEventListener('keyup',e=>keys[e.key]=false);
+$('start').onclick=start;$('sound').onclick=()=>{sound=!sound;$('sound').textContent='♫ SOUND: '+(sound?'ON':'OFF');beep(550)};
+function bind(id,key){let b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[key]=false))}
+bind('left','ArrowLeft');bind('right','ArrowRight');bind('boost','ArrowUp');
+c.addEventListener('pointerdown',e=>{let r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;if(x<W*.4)keys.ArrowLeft=true;else if(x>W*.6)keys.ArrowRight=true;else keys.ArrowUp=true});c.addEventListener('pointerup',()=>keys.ArrowLeft=keys.ArrowRight=keys.ArrowUp=false);
+requestAnimationFrame(loop);
+})();
+</script>
+</body></html>
