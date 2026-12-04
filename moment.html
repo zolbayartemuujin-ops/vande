@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOMENT — 나의 하루를 설계하는 스마트 라이프 매니저</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F8FA;--cd:#fff;--tx:#20232B;--mu:#9298A5;--bd:#E8EAEF;--ac:#6C63E8;--as:#EEEDFC;--ok:#36A783;--wn:#E9A34B;--dg:#E36B75;--sh:0 1px 2px rgba(32,35,43,.04),0 6px 20px rgba(32,35,43,.05);color-scheme:light}
+[data-theme=dark]{--bg:#101116;--cd:#181A21;--tx:#EDEEF3;--mu:#8D93A3;--bd:#2A2D39;--as:#282650;--sh:0 1px 2px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font:14.5px/1.5 'Noto Sans KR',system-ui,sans-serif;transition:background .3s;padding-top:env(safe-area-inset-top,0px)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+.ic{display:inline-flex;vertical-align:middle}.app{display:flex;min-height:100%}
+.sd{width:248px;flex:none;background:var(--cd);border-right:1px solid var(--bd);height:100vh;position:sticky;top:0;padding:18px 12px;display:flex;flex-direction:column;gap:2px;overflow:auto;transition:width .25s}
+.sd.c{width:68px}.sd.c .lb{display:none}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:19px;letter-spacing:.5px;padding:0 8px 12px}
+.logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#6C63E8,#a89dff);display:grid;place-items:center;color:#fff;flex:none}
+.nv{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--mu);width:100%;text-align:left;transition:.15s}
+.nv:hover{background:var(--bg);color:var(--tx)}.nv.on{background:var(--as);color:var(--ac);font-weight:500}
+.sc{font-size:11.5px;color:var(--mu);padding:12px 10px 3px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.mn{flex:1;min-width:0}
+.tp{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);display:flex;gap:8px;align-items:center;padding:12px clamp(14px,2.5vw,32px);border-bottom:1px solid var(--bd)}
+.sr{position:relative;flex:1;max-width:360px}.sr .ic{position:absolute;left:11px;top:10px;color:var(--mu)}.sr .in{padding-left:34px}
+.in{background:var(--cd);border:1px solid var(--bd);border-radius:11px;padding:8px 11px;width:100%;outline:0;transition:.15s}.in:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--as)}
+.bt{background:var(--ac);color:#fff;border-radius:11px;padding:8px 14px;font-weight:500;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;transition:.15s}.bt:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.bt.g{background:var(--cd);color:var(--tx);border:1px solid var(--bd)}.bt.d{background:var(--dg)}
+.ib{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--mu);background:var(--cd);border:1px solid var(--bd);position:relative;flex:none}.ib:hover{color:var(--ac)}
+.ib b{position:absolute;top:-4px;right:-4px;background:var(--dg);color:#fff;font-size:10px;border-radius:9px;min-width:16px;height:16px;display:grid;place-items:center}
+.pg{padding:24px clamp(14px,2.5vw,32px) 90px;max-width:1180px;animation:in .35s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}.ph h1{font-size:23px;margin-right:auto}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh);padding:18px}
+.g{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1.5fr 1fr}.ge{grid-template-columns:1fr 1fr}.gc{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.sx{margin-bottom:14px}
+.kp strong{font-size:26px;display:block;line-height:1.15}.kp span,.ds{color:var(--mu);font-size:13px}
+.bar{height:8px;background:var(--bg);border-radius:9px;overflow:hidden;margin-top:8px}.bar div{height:100%;border-radius:9px;background:var(--ac);transition:width .6s}
+h3{font-size:15.5px;margin-bottom:10px}.rw{display:flex;justify-content:space-between;align-items:center;gap:8px}.pr{display:flex;gap:12px;align-items:center}
+.ls{display:flex;flex-direction:column;gap:8px}
+.tk{display:flex;gap:11px;align-items:flex-start;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;transition:.2s;animation:in .3s}.tk:hover{box-shadow:var(--sh)}.tk.o{border-color:rgba(227,107,117,.55)}
+.ck{width:21px;height:21px;border-radius:50%;border:2px solid var(--bd);flex:none;display:grid;place-items:center;color:#fff;margin-top:2px;transition:.2s}.ck:hover{border-color:var(--ac)}
+.ck.on{background:var(--ok);border-color:var(--ok);animation:pop .4s}@keyframes pop{40%{transform:scale(1.35)}}
+.tb{flex:1;min-width:0}.tt{font-weight:500}.dn .tt{text-decoration:line-through;color:var(--mu)}.dn{opacity:.7}
+.cp{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.ch{font-size:11.5px;padding:1px 8px;border-radius:9px;background:var(--bg);color:var(--mu);display:inline-flex;gap:4px;align-items:center}
+.ta{display:flex;gap:1px;flex-wrap:wrap;justify-content:flex-end}.ta button{width:28px;height:28px;border-radius:8px;color:var(--mu);display:grid;place-items:center}.ta button:hover{background:var(--bg);color:var(--ac)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}.tab{padding:6px 12px;border-radius:99px;background:var(--cd);border:1px solid var(--bd);color:var(--mu);white-space:nowrap}.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.fl .in{width:auto}
+.kb{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kc{background:var(--bg);border:1px dashed var(--bd);border-radius:14px;padding:10px;min-height:160px}.kc.ov{border-color:var(--ac);background:var(--as)}.kc h4{font-size:13px;color:var(--mu);margin:2px 4px 8px}
+.em{text-align:center;color:var(--mu);padding:30px 10px}.em svg{margin-bottom:8px}
+.ov{position:fixed;inset:0;background:rgba(8,8,16,.55);display:grid;place-items:center;padding:14px;z-index:60;animation:fd .2s}@keyframes fd{from{opacity:0}}
+.md{background:var(--cd);border-radius:20px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:22px;animation:in .25s}
+.md label{display:block;font-size:12.5px;color:var(--mu);margin:11px 0 3px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.er{color:var(--dg);font-size:12px;margin-top:3px}.ac2{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.ts{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;z-index:99}.to{background:var(--tx);color:var(--bg);padding:10px 15px;border-radius:12px;display:flex;gap:8px;align-items:center;animation:in .3s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.cl{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cl .hd{text-align:center;color:var(--mu);font-size:12px}
+.dy{min-height:84px;border-radius:11px;background:var(--bg);border:1px solid transparent;padding:5px;text-align:left;display:flex;flex-direction:column;gap:2px;overflow:hidden}.dy:hover{border-color:var(--ac)}.dy.sl{border-color:var(--ac);background:var(--as)}.dy.ot{opacity:.4}.dy.td b{color:var(--ac)}
+.dy span{font-size:10.5px;padding:0 5px;border-radius:5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pn{position:absolute;right:0;top:44px;width:340px;max-width:88vw;z-index:30;max-height:70vh;overflow:auto}
+.tl{position:relative;padding-left:70px}.tl:before{content:'';position:absolute;left:58px;top:6px;bottom:6px;width:2px;background:var(--bd)}
+.te{position:relative;margin-bottom:10px}.te time{position:absolute;left:-70px;top:10px;font-size:12px;color:var(--mu);width:50px;text-align:right}.te:before{content:'';position:absolute;left:-17px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--c,var(--ac));border:2px solid var(--cd)}
+.te .cd{padding:10px 14px;border-left:4px solid var(--c,var(--ac))}.te.now .cd{background:var(--as)}
+.hs{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}.hs button{width:24px;height:24px;border-radius:7px;background:var(--bg);font-size:10px;color:var(--mu)}.hs button.on{background:var(--ok);color:#fff}.hs button.t{outline:2px solid var(--ac)}
+.tm{font-size:clamp(64px,16vw,130px);font-weight:700;text-align:center;letter-spacing:2px;font-variant-numeric:tabular-nums;line-height:1.1}
+.pi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}
+.sw{width:28px;height:28px;border-radius:50%}
+.bn{display:none}.mb{display:none}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g2,.g3,.ge{grid-template-columns:1fr}.kb{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sd{display:none}.kb{grid-template-columns:1fr}.f2{grid-template-columns:1fr}
+.bn{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--cd);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}
+.bn button{display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:var(--mu);gap:1px;padding:2px 6px}.bn button.on{color:var(--ac)}
+.ov{padding:0;align-items:stretch}.md{max-width:none;border-radius:0;max-height:none;height:100%}.dy{min-height:56px}.dy span{display:none}.hm{display:none}.ts{bottom:76px}.pg{padding-bottom:100px}.mb{display:block}}
+</style>
+</head>
+<body><div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.263.1/dist/umd/lucide.min.js"></script>
+<script>
+const {useState,useEffect,useMemo,useRef}=React,h=htm.bind(React.createElement);
+const PR=['긴급','높음','보통','낮음'],PCL={긴급:'#E36B75',높음:'#E9A34B',보통:'#6C63E8',낮음:'#36A783'};
+const ST={todo:'시작 전',doing:'진행 중',done:'완료',hold:'보류'},CATS=['학교','개인','업무','운동','공부'];
+const EC=['개인','학교','업무','공부','운동','기타'],ECL={개인:'#d6619a',학교:'#6C63E8',업무:'#3b82f6',공부:'#E9A34B',운동:'#36A783',기타:'#9298A5'};
+const GT=['개인 목표','학업 목표','커리어 목표','건강 목표','재정 목표','자기계발 목표'],PS=['계획 중','진행 중','완료','보류'];
+const PCOL=['#6C63E8','#3b82f6','#36A783','#E9A34B','#d6619a','#E36B75'],PIC=['GraduationCap','Languages','Target','Dumbbell','BookOpen','Briefcase'];
+const DW=[...'일월화수목금토'],MOOD=['😄','🙂','😐','😕','😢'];
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const plus=(n,b=new Date())=>{const d=new Date(b);d.setDate(d.getDate()+n);return ymd(d)};
+const TD=ymd(new Date()),uid=()=>Math.random().toString(36).slice(2,9),dow=k=>new Date(k+'T00:00').getDay();
+const fd=s=>s?(+s.slice(5,7))+'월 '+(+s.slice(8))+'일':'';
+const od=t=>t.st!=='done'&&t.due&&t.due<TD;
+const wkr=ws=>{const d=new Date(),s=new Date(d);s.setDate(d.getDate()-((d.getDay()-ws+7)%7));return[ymd(s),plus(6,s)]};
+const ftm=(s,t24)=>{if(!s)return'';const[H,M]=s.split(':');return t24?s:(+H<12?'오전 ':'오후 ')+((+H%12)||12)+':'+M};
+const occ=(e,k)=>k>=e.date&&(e.rep==='daily'||(e.rep==='weekly'&&dow(k)===dow(e.date))||(e.rep==='monthly'&&k.slice(8)===e.date.slice(8))||k===e.date);
+const evOn=(db,k)=>db.events.filter(e=>occ(e,k)).sort((a,b)=>a.start.localeCompare(b.start));
+const streak=set=>{let n=0,d=set.has(TD)?0:-1;while(set.has(plus(d))){n++;d--}return n};
+const useNow=ms=>{const[n,s]=useState(new Date());useEffect(()=>{const i=setInterval(()=>s(new Date()),ms);return()=>clearInterval(i)},[ms]);return n};
+
+const T=(title,due,pri,cat,proj,st,x={})=>({id:uid(),title,desc:'',notes:'',tags:'',est:30,fav:false,goal:'',created:plus(-8),doneAt:st==='done'?(x.da||TD):'',...x,title,due,pri,cat,proj,st});
+const E=(title,start,end,cat,x={})=>({id:uid(),title,desc:'',date:TD,start,end,place:'',cat,imp:'보통',rep:'none',notes:'',color:ECL[cat],...x});
+const SEED=()=>({prefs:{name:'민지',theme:'light',t24:true,ws:0,nEv:true,nDue:true,nGoal:true,nHabit:true,dg:5},nf:{read:[],del:[]},fset:{w:25,s:5,l:15},focus:[],reviews:{},
+projects:[{id:'p1',name:'대학 입시 준비',desc:'입시 자료 조사와 준비',color:'#6C63E8',icon:'GraduationCap',start:plus(-20),deadline:plus(60),status:'진행 중'},{id:'p2',name:'영어 공부',desc:'IELTS 목표 점수 달성',color:'#E9A34B',icon:'Languages',start:plus(-20),deadline:plus(40),status:'진행 중'},{id:'p3',name:'운동 계획',desc:'주 4회 운동',color:'#36A783',icon:'Dumbbell',start:plus(-10),deadline:plus(25),status:'계획 중'}],
+goals:[{id:'g1',title:'IELTS 7.0 달성',desc:'모의고사 점수 향상',type:'학업 목표',start:plus(-20),end:plus(60),target:7,cur:5.5,proj:'p2'},{id:'g2',title:'한 달 동안 책 2권 읽기',desc:'',type:'자기계발 목표',start:plus(-12),end:plus(18),target:2,cur:1,proj:''},{id:'g3',title:'매일 30분 운동하기',desc:'',type:'건강 목표',start:plus(-10),end:plus(20),target:30,cur:12,proj:'p3'}],
+habits:[['매일 독서하기',[-3,-2,-1,0]],['물 2L 마시기',[-2,-1]],['영어 단어 외우기',[-4,-3,-2,-1]],['운동하기',[-1]],['일찍 일어나기',[-2,0]],['스마트폰 사용 줄이기',[]],['하루 일기 작성하기',[-1]]].map(([name,d])=>({id:uid(),name,days:d.map(n=>plus(n))})),
+events:[E('기상 및 준비','08:00','09:00','개인'),E('영어 공부','09:00','11:00','공부'),E('학교 과제','11:00','13:00','학교'),E('점심','13:00','14:00','개인'),E('개인 프로젝트','15:00','17:00','공부'),E('운동','18:00','19:00','운동',{rep:'weekly'}),E('하루 정리','21:00','22:00','개인',{rep:'daily'}),E('팀 미팅','10:00','11:00','업무',{date:plus(2),place:'회의실 A'})],
+tasks:[T('IELTS 단어 30개 외우기',TD,'높음','공부','p2','doing',{fav:true,tags:'IELTS,단어',est:40,goal:'g1'}),T('수학 숙제 완료하기',TD,'긴급','학교','','todo',{est:60}),T('운동 30분 하기',TD,'보통','운동','p3','done',{goal:'g3'}),T('대학 입시 자료 조사하기',plus(1),'높음','학교','p1','todo',{est:90,notes:'입학처 사이트 확인'}),T('영어 회화 연습하기',plus(2),'보통','공부','p2','todo'),T('프로젝트 보고서 작성하기',plus(3),'높음','업무','','doing',{est:120}),T('독서 노트 정리',plus(5),'낮음','개인','','hold'),T('영어 에세이 제출',plus(-2),'긴급','공부','p2','todo'),T('자기소개서 초안',plus(-1),'높음','학교','p1','done',{da:plus(-1)}),T('스트레칭 20분',plus(-1),'낮음','운동','p3','done',{da:plus(-1)}),T('IELTS 리스닝 연습',plus(-2),'보통','공부','p2','done',{da:plus(-2)}),T('방 정리하기',plus(-3),'낮음','개인','','done',{da:plus(-3)}),T('팀 회의 준비',plus(-4),'보통','업무','','done',{da:plus(-4)}),T('수영 1시간',plus(-5),'보통','운동','p3','done',{da:plus(-5)}),T('수학 오답 정리',plus(-8),'높음','학교','','done',{da:plus(-8)}),T('영어 단어 복습',plus(-9),'보통','공부','p2','done',{da:plus(-9)})]});
+const KEY='moment-app-v1',load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.tasks&&v.events)return v}catch(e){}return SEED()};
+
+const Ic=({n,s=17})=>{const x=useMemo(()=>{try{const e=lucide.createElement(lucide.icons[n]);e.setAttribute('width',s);e.setAttribute('height',s);return e.outerHTML}catch(e){return''}},[n,s]);return h`<span class="ic" dangerouslySetInnerHTML=${{__html:x}}></span>`};
+const Em=({t,add,l})=>h`<div class="em"><svg width="100" height="80" viewBox="0 0 120 100"><rect x="30" y="12" width="60" height="80" rx="10" fill="var(--as)" stroke="var(--ac)" stroke-width="2"/><rect x="48" y="6" width="24" height="14" rx="5" fill="var(--ac)"/><path d="M42 40h36M42 54h36M42 68h22" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg><p>${t}</p>${add&&h`<button class="bt" style=${{marginTop:10}} onClick=${add}><${Ic} n="Plus"/>${l||'추가하기'}</button>`}</div>`;
+const Prog=({v,c='var(--ac)'})=>h`<div class="bar"><div style=${{width:Math.min(100,Math.max(0,v))+'%',background:c}}></div></div>`;
+const Bars=({d,c='var(--ac)',u=''})=>{const m=Math.max(1,...d.map(x=>x.v)),w=300/d.length;return h`<svg viewBox="0 0 300 130" width="100%">${d.map((x,i)=>h`<g key=${i}><rect x=${i*w+w*.15} y=${100-x.v/m*80} width=${w*.7} height=${Math.max(2,x.v/m*80)} rx="5" fill=${c} opacity=${x.hl?1:.6}/><text x=${i*w+w/2} y="116" text-anchor="middle" font-size="9" fill="var(--mu)">${x.l}</text>${x.v>0&&h`<text x=${i*w+w/2} y=${94-x.v/m*80} text-anchor="middle" font-size="9" fill="var(--tx)">${x.v}${u}</text>`}</g>`)}</svg>`};
+
+function Form({title,fields,init,onSave,onClose,check}){
+ const [f,setF]=useState(init),[er,setEr]=useState({}),set=(k,v)=>setF(o=>({...o,[k]:v}));
+ const go=()=>{const x={};fields.forEach(d=>{const v=f[d.k];if(d.r&&!String(v==null?'':v).trim())x[d.k]='필수 입력 항목이에요.';else if(d.t==='num'&&v!==''&&v!=null&&isNaN(v))x[d.k]='숫자를 입력해 주세요.'});Object.assign(x,check&&check(f)||{});setEr(x);if(!Object.keys(x).length)onSave(f)};
+ return h`<div class="ov" onClick=${e=>e.target===e.currentTarget&&onClose()}><div class="md"><div class="rw"><h2 style=${{fontSize:18}}>${title}</h2><button class="ib" onClick=${onClose} aria-label="닫기"><${Ic} n="X"/></button></div>
+ <div class="f2">${fields.map(d=>h`<div key=${d.k} style=${d.w?{}:{gridColumn:'1/-1'}}><label>${d.l}${d.r?' *':''}</label>
+ ${d.t==='area'?h`<textarea class="in" rows="2" value=${f[d.k]} onInput=${e=>set(d.k,e.target.value)}></textarea>`:d.t==='sel'?h`<select class="in" value=${f[d.k]} onChange=${e=>set(d.k,e.target.value)}>${d.o.map(x=>Array.isArray(x)?x:[x,x]).map(([v,l])=>h`<option key=${v} value=${v}>${l}</option>`)}</select>`:d.t==='color'?h`<div class="rw" style=${{justifyContent:'flex-start'}}>${PCOL.map(c=>h`<button key=${c} class="sw" aria-label=${c} onClick=${()=>set(d.k,c)} style=${{background:c,outline:f[d.k]===c?'3px solid var(--tx)':'0',outlineOffset:2}}></button>`)}</div>`:h`<input class="in" type=${d.t==='date'||d.t==='time'?d.t:'text'} value=${f[d.k]} onInput=${e=>set(d.k,e.target.value)}/>`}
+ ${er[d.k]&&h`<div class="er">${er[d.k]}</div>`}</div>`)}</div>
+ <div class="ac2"><button class="bt g" onClick=${onClose}>취소</button><button class="bt" onClick=${go}><${Ic} n="Check" s=${15}/>저장</button></div></div></div>`;
+}
+const opt=(arr,none)=>[...(none?[['',none]]:[]),...arr.map(x=>[x.id,x.name||x.title])];
+const SCH=db=>({
+ tasks:{t:'할 일',def:{title:'',desc:'',due:TD,pri:'보통',cat:'개인',proj:'',est:30,tags:'',notes:'',st:'todo',goal:''},f:[{k:'title',l:'제목',r:1},{k:'desc',l:'상세 내용',t:'area'},{k:'due',l:'마감일',t:'date',w:1},{k:'pri',l:'우선순위',t:'sel',o:PR,w:1},{k:'cat',l:'카테고리',t:'sel',o:CATS,w:1},{k:'st',l:'상태',t:'sel',o:Object.entries(ST),w:1},{k:'proj',l:'프로젝트',t:'sel',o:opt(db.projects,'없음'),w:1},{k:'goal',l:'연결 목표',t:'sel',o:opt(db.goals,'없음'),w:1},{k:'est',l:'예상 시간(분)',t:'num',w:1},{k:'tags',l:'태그 (쉼표 구분)',w:1},{k:'notes',l:'메모',t:'area'}]},
+ events:{t:'일정',def:{title:'',desc:'',date:TD,start:'09:00',end:'10:00',place:'',cat:'개인',imp:'보통',rep:'none',notes:'',color:PCOL[0]},f:[{k:'title',l:'제목',r:1},{k:'desc',l:'상세 설명',t:'area'},{k:'date',l:'날짜',t:'date',r:1,w:1},{k:'place',l:'장소',w:1},{k:'start',l:'시작 시간',t:'time',r:1,w:1},{k:'end',l:'종료 시간',t:'time',r:1,w:1},{k:'cat',l:'종류',t:'sel',o:EC,w:1},{k:'imp',l:'중요도',t:'sel',o:['높음','보통','낮음'],w:1},{k:'rep',l:'반복',t:'sel',o:[['none','반복 안 함'],['daily','매일'],['weekly','매주'],['monthly','매월']],w:1},{k:'color',l:'색상',t:'color'},{k:'notes',l:'메모',t:'area'}],chk:f=>f.end<=f.start?{end:'종료 시간은 시작 시간 이후여야 해요.'}:null},
+ habits:{t:'습관',def:{name:'',days:[]},f:[{k:'name',l:'습관 이름',r:1}]},
+ goals:{t:'목표',def:{title:'',desc:'',type:GT[0],start:TD,end:plus(30),target:10,cur:0,proj:''},f:[{k:'title',l:'목표 이름',r:1},{k:'desc',l:'설명',t:'area'},{k:'type',l:'종류',t:'sel',o:GT},{k:'proj',l:'관련 프로젝트',t:'sel',o:opt(db.projects,'없음'),w:1},{k:'start',l:'시작 날짜',t:'date',w:1},{k:'end',l:'목표 날짜',t:'date',w:1},{k:'target',l:'목표 수치',t:'num',r:1,w:1},{k:'cur',l:'현재 수치',t:'num',w:1}],chk:f=>+f.target<=0?{target:'0보다 큰 값을 입력해 주세요.'}:f.end<f.start?{end:'목표 날짜는 시작 날짜 이후여야 해요.'}:null},
+ projects:{t:'프로젝트',def:{name:'',desc:'',color:PCOL[0],icon:PIC[0],start:TD,deadline:plus(30),status:'계획 중'},f:[{k:'name',l:'프로젝트 이름',r:1},{k:'desc',l:'설명',t:'area'},{k:'icon',l:'아이콘',t:'sel',o:PIC,w:1},{k:'status',l:'상태',t:'sel',o:PS,w:1},{k:'start',l:'시작 날짜',t:'date',w:1},{k:'deadline',l:'마감 날짜',t:'date',w:1},{k:'color',l:'색상',t:'color'}],chk:f=>f.deadline<f.start?{deadline:'마감 날짜는 시작 날짜 이후여야 해요.'}:null}
+});
+
+function Row({t,db,a}){
+ const pj=db.projects.find(p=>p.id===t.proj),o=od(t),dn=t.st==='done';
+ return h`<div class=${'tk'+(dn?' dn':'')+(o?' o':'')} draggable=${true} onDragStart=${e=>e.dataTransfer.setData('t',t.id)}>
+ <button class=${'ck'+(dn?' on':'')} onClick=${()=>a.toggle(t.id)} aria-label="완료"><${Ic} n=${dn?'Check':'Circle'} s=${13}/></button>
+ <div class="tb"><div class="tt">${t.title}</div>${t.desc&&h`<div class="ds">${t.desc}</div>`}
+ <div class="cp"><span class="ch" style=${{background:PCL[t.pri]+'22',color:PCL[t.pri]}}>${t.pri}</span><span class="ch">${ST[t.st]}</span><span class="ch">${t.cat}</span>${pj&&h`<span class="ch" style=${{color:pj.color}}>${pj.name}</span>`}
+ ${t.due&&h`<span class="ch" style=${o?{background:'rgba(227,107,117,.14)',color:'var(--dg)'}:{}}><${Ic} n=${o?'AlertCircle':'Clock'} s=${11}/>${fd(t.due)}${o?' 기한 초과':''}</span>`}${t.est?h`<span class="ch">${t.est}분</span>`:''}${t.tags&&t.tags.split(',').filter(Boolean).map(g=>h`<span class="ch" key=${g}>#${g.trim()}</span>`)}</div></div>
+ <div class="ta"><button style=${t.fav?{color:'var(--wn)'}:{}} onClick=${()=>a.fav(t.id)} aria-label="즐겨찾기"><${Ic} n="Star" s=${15}/></button><button onClick=${()=>a.form('tasks',t)} aria-label="수정"><${Ic} n="Pencil" s=${15}/></button><button onClick=${()=>a.dup(t.id)} aria-label="복제"><${Ic} n="Copy" s=${15}/></button><button onClick=${()=>a.del('tasks',t.id)} aria-label="삭제"><${Ic} n="Trash2" s=${15}/></button></div></div>`;
+}
+const TL=({items,db,a,add,msg='할 일이 없어요.'})=>items.length?h`<div class="ls">${items.map(t=>h`<${Row} key=${t.id} t=${t} db=${db} a=${a}/>`)}</div>`:h`<${Em} t=${msg} add=${add} l="할 일 추가"/>`;
+function EvRow({e,k,db,a}){return h`<div class="tk" style=${{borderLeft:'4px solid '+e.color}}><div class="tb"><div class="tt">${e.title}</div><div class="ds">${ftm(e.start,db.prefs.t24)} – ${ftm(e.end,db.prefs.t24)}${e.place?' · '+e.place:''}</div><div class="cp"><span class="ch">${e.cat}</span><span class="ch">중요도 ${e.imp}</span>${e.rep!=='none'&&h`<span class="ch"><${Ic} n="Repeat" s=${11}/>${{daily:'매일',weekly:'매주',monthly:'매월'}[e.rep]}</span>`}</div></div>
+ <div class="ta"><button onClick=${()=>a.form('events',e)} aria-label="수정"><${Ic} n="Pencil" s=${15}/></button><button onClick=${()=>a.dup2(e)} aria-label="복제"><${Ic} n="Copy" s=${15}/></button><button title="내일로 이동" onClick=${()=>a.moveEv(e,k)} aria-label="이동"><${Ic} n="ArrowRight" s=${15}/></button><button onClick=${()=>a.del('events',e.id)} aria-label="삭제"><${Ic} n="Trash2" s=${15}/></button></div></div>`}
+
+function Timeline({db,a,k=TD}){
+ const n=useNow(30000),nt=pad(n.getHours())+':'+pad(n.getMinutes()),ev=evOn(db,k);
+ return ev.length?h`<div class="tl">${ev.map(e=>h`<div key=${e.id} class=${'te'+(k===TD&&e.start<=nt&&nt<e.end?' now':'')} style=${{'--c':e.color}}><time>${ftm(e.start,db.prefs.t24)}</time><button class="cd" style=${{width:'100%',textAlign:'left'}} onClick=${()=>a.form('events',e)}><div class="rw"><strong>${e.title}</strong>${k===TD&&e.start<=nt&&nt<e.end&&h`<span class="ch" style=${{color:'var(--ac)'}}>진행 중</span>`}</div><div class="ds">${ftm(e.start,db.prefs.t24)} – ${ftm(e.end,db.prefs.t24)}${e.place?' · '+e.place:''}</div></button></div>`)}</div>`:h`<${Em} t="등록된 일정이 없어요." add=${()=>a.form('events',{date:k})} l="일정 추가"/>`;
+}
+
+function Dash({db,a,go}){
+ const tk=db.tasks,dn=tk.filter(t=>t.st==='done'),td=tk.filter(t=>t.due===TD),tdn=dn.filter(t=>t.doneAt===TD).length,dg=db.prefs.dg,pct=Math.round(Math.min(1,tdn/dg)*100);
+ const soon=tk.filter(t=>t.st!=='done'&&t.due&&t.due<=plus(2)).sort((x,y)=>x.due.localeCompare(y.due)).slice(0,5),n=useNow(1000);
+ const hr=n.getHours(),ev=evOn(db,TD),tgl=id=>a.habit(id,TD);
+ return h`<div class="ph"><div style=${{marginRight:'auto'}}><h1 style=${{marginBottom:0}}>${hr<12?'좋은 아침이에요':hr<18?'안녕하세요':'수고하셨어요'}, ${db.prefs.name}님 👋</h1>
+ <div class="ds">${n.getFullYear()}년 ${n.getMonth()+1}월 ${n.getDate()}일 ${DW[n.getDay()]}요일 · ${n.toLocaleTimeString('ko-KR',{hour12:!db.prefs.t24,hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div></div></div>
+ <div class="cd sx" style=${{background:'linear-gradient(135deg,#6C63E8,#9b92ff)',color:'#fff',border:0}}><div class="rw"><div><div style=${{opacity:.85,fontSize:13}}>오늘의 목표 ${tdn}/${dg} 완료</div><div style=${{fontSize:17,fontWeight:500}}>오늘의 작은 순간이 내일의 변화를 만듭니다.</div></div><strong style=${{fontSize:28}}>${pct}%</strong></div><div class="bar" style=${{background:'rgba(255,255,255,.3)'}}><div style=${{width:pct+'%',background:'#fff'}}></div></div></div>
+ <div class="g g4 sx">${[['오늘의 일정',ev.length],['완료한 할 일',td.filter(t=>t.st==='done').length],['남은 할 일',td.filter(t=>t.st!=='done').length],['목표 달성률',pct+'%']].map(([l,v])=>h`<div class="cd kp" key=${l}><span>${l}</span><strong>${v}</strong></div>`)}</div>
+ <div class="g g2"><div><div class="rw"><h3>오늘의 타임라인</h3><button class="bt g" onClick=${()=>a.form('events',{date:TD})}><${Ic} n="Plus" s=${14}/>일정</button></div><${Timeline} db=${db} a=${a}/></div>
+ <div><div class="cd sx"><h3>마감이 임박한 작업</h3>${soon.length?soon.map(t=>h`<div class="rw" key=${t.id} style=${{padding:'6px 0'}}><span style=${od(t)?{color:'var(--dg)'}:{}}>${t.title}</span><span class="ch">${fd(t.due)}</span></div>`):h`<div class="ds">임박한 마감이 없어요.</div>`}</div>
+ <div class="cd"><h3>오늘의 습관</h3>${db.habits.map(x=>h`<div class="rw" key=${x.id} style=${{padding:'5px 0'}}><div class="pr"><button class=${'ck'+(x.days.includes(TD)?' on':'')} onClick=${()=>tgl(x.id)} aria-label=${x.name}><${Ic} n="Check" s=${13}/></button><span>${x.name}</span></div></div>`)}</div></div></div>`;
+}
+
+function Today({db,a}){const ts=db.tasks.filter(t=>t.due===TD);return h`<div class="ph"><h1>오늘의 일정</h1><button class="bt" onClick=${()=>a.form('events',{date:TD})}><${Ic} n="Plus" s=${15}/>일정 추가</button></div>
+ <div class="g g2"><${Timeline} db=${db} a=${a}/><div><h3>오늘의 할 일</h3><${TL} items=${ts} db=${db} a=${a} add=${()=>a.form('tasks',{due:TD})} msg="오늘 할 일이 없어요."/></div></div>`}
+
+function Cal({db,a}){
+ const [mode,setMode]=useState('month'),[cur,setCur]=useState(new Date()),[sel,setSel]=useState(TD),ws=db.prefs.ws;
+ const mv=n=>{const d=new Date(cur);mode==='month'?d.setMonth(d.getMonth()+n):d.setDate(d.getDate()+n*(mode==='week'?7:1));setCur(d);if(mode==='day')setSel(ymd(d))};
+ const days=useMemo(()=>{if(mode==='day')return[new Date(cur)];const s=new Date(cur);if(mode==='month')s.setDate(1);s.setDate(s.getDate()-((s.getDay()-ws+7)%7));return Array.from({length:mode==='month'?42:7},(_,i)=>{const d=new Date(s);d.setDate(s.getDate()+i);return d})},[mode,cur,ws]);
+ const items=k=>[...evOn(db,k).map(e=>({id:e.id,t:e.title,c:e.color})),...db.tasks.filter(t=>t.due===k).map(t=>({id:t.id,t:'☑ '+t.title,c:'#9298A5'}))];
+ const k=mode==='day'?ymd(cur):sel,hd=[...DW.slice(ws),...DW.slice(0,ws)];
+ return h`<div class="ph"><h1>캘린더</h1><div class="tabs" style=${{margin:0}}>${[['month','월간'],['week','주간'],['day','일간']].map(([m,l])=>h`<button key=${m} class=${'tab'+(mode===m?' on':'')} onClick=${()=>setMode(m)}>${l}</button>`)}</div></div>
+ <div class="cd"><div class="rw" style=${{marginBottom:12}}><button class="ib" onClick=${()=>mv(-1)} aria-label="이전"><${Ic} n="ChevronLeft"/></button><div style=${{textAlign:'center'}}><strong style=${{fontSize:17}}>${cur.getFullYear()}년 ${cur.getMonth()+1}월${mode!=='month'?' '+cur.getDate()+'일':''}</strong> <button class="ch" onClick=${()=>{setCur(new Date());setSel(TD)}}>오늘</button></div><button class="ib" onClick=${()=>mv(1)} aria-label="다음"><${Ic} n="ChevronRight"/></button></div>
+ ${mode==='day'?h`<${Timeline} db=${db} a=${a} k=${k}/>`:h`<div class="cl">${hd.map(d=>h`<div class="hd" key=${d}>${d}</div>`)}${days.map(d=>{const kk=ymd(d),it=items(kk);return h`<button key=${kk} class=${'dy'+(kk===sel?' sl':'')+(kk===TD?' td':'')+(mode==='month'&&d.getMonth()!==cur.getMonth()?' ot':'')} style=${mode==='week'?{minHeight:160}:{}} onClick=${()=>setSel(kk)}><b>${d.getDate()}</b>${it.slice(0,mode==='week'?8:3).map(x=>h`<span key=${x.id} style=${{background:x.c}}>${x.t}</span>`)}${it.length>3&&mode==='month'&&h`<small class="hm" style=${{color:'var(--mu)'}}>+${it.length-3}</small>`}</button>`})}</div>`}</div>
+ <div class="rw" style=${{margin:'20px 0 10px',flexWrap:'wrap'}}><h3 style=${{margin:0}}>${fd(k)}의 일정과 할 일</h3><div style=${{display:'flex',gap:8}}><button class="bt" onClick=${()=>a.form('events',{date:k})}><${Ic} n="Plus" s=${14}/>일정</button><button class="bt g" onClick=${()=>a.form('tasks',{due:k})}><${Ic} n="Plus" s=${14}/>할 일</button></div></div>
+ <div class="ls">${evOn(db,k).map(e=>h`<${EvRow} key=${e.id} e=${e} k=${k} db=${db} a=${a}/>`)}${db.tasks.filter(t=>t.due===k).map(t=>h`<${Row} key=${t.id} t=${t} db=${db} a=${a}/>`)}${!evOn(db,k).length&&!db.tasks.some(t=>t.due===k)&&h`<${Em} t="이 날짜에는 일정이 없어요."/>`}</div>`;
+}
+
+function Tasks({db,a}){
+ const [tab,setTab]=useState('all'),[lay,setLay]=useState('list'),[fp,setFp]=useState(''),[fc,setFc]=useState(''),[fj,setFj]=useState(''),[so,setSo]=useState('due'),[q,setQ]=useState(''),[ov,setOv]=useState('');
+ const W=wkr(db.prefs.ws),TB={all:['전체 할 일',()=>1],today:['오늘',t=>t.due===TD],week:['이번 주',t=>t.due>=W[0]&&t.due<=W[1]],up:['예정된 작업',t=>t.due>TD&&t.st!=='done'],od:['기한 초과',od],done:['완료된 작업',t=>t.st==='done'],fav:['즐겨찾기',t=>t.fav]};
+ const items=useMemo(()=>db.tasks.filter(TB[tab][1]).filter(t=>(!fp||t.pri===fp)&&(!fc||t.cat===fc)&&(!fj||t.proj===fj)&&(!q||t.title.toLowerCase().includes(q.toLowerCase()))).sort((x,y)=>so==='pri'?PR.indexOf(x.pri)-PR.indexOf(y.pri):so==='new'?y.created.localeCompare(x.created):(x.due||'9').localeCompare(y.due||'9')),[db.tasks,tab,fp,fc,fj,so,q]);
+ return h`<div class="ph"><h1>전체 할 일</h1>${[['list','List'],['kb','KanbanSquare']].map(([k,i])=>h`<button key=${k} class="ib" style=${lay===k?{color:'var(--ac)',borderColor:'var(--ac)'}:{}} onClick=${()=>setLay(k)} aria-label=${k}><${Ic} n=${i}/></button>`)}<button class="bt" onClick=${()=>a.form('tasks',{})}><${Ic} n="Plus" s=${15}/>새 할 일</button></div>
+ <div class="tabs">${Object.keys(TB).map(k=>h`<button key=${k} class=${'tab'+(tab===k?' on':'')} onClick=${()=>setTab(k)}>${TB[k][0]}</button>`)}</div>
+ <div class="fl"><input class="in" style=${{maxWidth:180}} placeholder="제목 검색" value=${q} onInput=${e=>setQ(e.target.value)}/><select class="in" value=${fp} onChange=${e=>setFp(e.target.value)}><option value="">우선순위 전체</option>${PR.map(p=>h`<option key=${p}>${p}</option>`)}</select><select class="in" value=${fc} onChange=${e=>setFc(e.target.value)}><option value="">카테고리 전체</option>${CATS.map(p=>h`<option key=${p}>${p}</option>`)}</select><select class="in" value=${fj} onChange=${e=>setFj(e.target.value)}><option value="">프로젝트 전체</option>${db.projects.map(p=>h`<option key=${p.id} value=${p.id}>${p.name}</option>`)}</select><select class="in" value=${so} onChange=${e=>setSo(e.target.value)}><option value="due">마감일순</option><option value="new">생성일순</option><option value="pri">우선순위순</option></select></div>
+ ${lay==='kb'?h`<div class="kb">${Object.keys(ST).map(k=>{const c=items.filter(t=>t.st===k);return h`<div key=${k} class=${'kc'+(ov===k?' ov':'')} onDragOver=${e=>{e.preventDefault();setOv(k)}} onDragLeave=${()=>setOv('')} onDrop=${e=>{e.preventDefault();setOv('');a.move(e.dataTransfer.getData('t'),k)}}><h4>${ST[k]} · ${c.length}</h4><div class="ls">${c.map(t=>h`<div key=${t.id}><${Row} t=${t} db=${db} a=${a}/><div class="mb" style=${{padding:'2px 4px'}}>${Object.keys(ST).filter(s=>s!==k).map(s=>h`<button key=${s} class="ch" onClick=${()=>a.move(t.id,s)}>→ ${ST[s]}</button>`)}</div></div>`)}</div></div>`})}</div>`:h`<${TL} items=${items} db=${db} a=${a} add=${()=>a.form('tasks',{})} msg=${db.tasks.length?'조건에 맞는 할 일이 없어요.':'첫 할 일을 만들어 보세요!'}/>`}`;
+}
+
+function Habits({db,a}){
+ const days=Array.from({length:14},(_,i)=>plus(i-13)),dm=+TD.slice(8);
+ const hs=db.habits.map(x=>{const s=new Set(x.days);return{...x,s,st:streak(s),w:Math.round(days.slice(7).filter(d=>s.has(d)).length/7*100),m:Math.round(x.days.filter(d=>d.slice(0,7)===TD.slice(0,7)).length/dm*100)}}),aw=hs.length?Math.round(hs.reduce((s,x)=>s+x.w,0)/hs.length):0;
+ return h`<div class="ph"><h1>습관 관리</h1><button class="bt" onClick=${()=>a.form('habits',{})}><${Ic} n="Plus" s=${15}/>새 습관</button></div>
+ ${hs.length?h`<div class="cd sx"><div class="rw"><h3 style=${{margin:0}}>주간 습관 리포트</h3><strong style=${{color:'var(--ac)'}}>${aw}%</strong></div><${Prog} v=${aw}/>${hs.map(x=>h`<div key=${x.id} class="rw ds" style=${{marginTop:8}}><span style=${{width:130}}>${x.name}</span><div style=${{flex:1}}><${Prog} v=${x.w} c="var(--ok)"/></div><span>${x.w}%</span></div>`)}</div>
+ <div class="g gc">${hs.map(x=>h`<div class="cd" key=${x.id}><div class="rw"><strong>${x.name}</strong><div class="ta"><button onClick=${()=>a.form('habits',x)} aria-label="수정"><${Ic} n="Pencil" s=${15}/></button><button onClick=${()=>a.del('habits',x.id)} aria-label="삭제"><${Ic} n="Trash2" s=${15}/></button></div></div>
+ <div class="cp"><span class="ch"><${Ic} n="Flame" s=${11}/>${x.st}일 연속</span><span class="ch">주간 ${x.w}%</span><span class="ch">월간 ${x.m}%</span><span class="ch">총 ${x.days.length}회</span></div>
+ <div class="hs">${days.map(d=>h`<button key=${d} class=${(x.s.has(d)?'on ':'')+(d===TD?'t':'')} onClick=${()=>a.habit(x.id,d)} title=${fd(d)}>${+d.slice(8)}</button>`)}</div></div>`)}</div>`:h`<${Em} t="아직 습관이 없어요." add=${()=>a.form('habits',{})} l="습관 추가"/>`}`;
+}
+
+function Goals({db,a}){
+ return h`<div class="ph"><h1>목표 관리</h1><button class="bt" onClick=${()=>a.form('goals',{})}><${Ic} n="Plus" s=${15}/>새 목표</button></div>
+ ${db.goals.length?h`<div class="g gc">${db.goals.map(g=>{const p=Math.round(Math.min(1,g.cur/g.target)*100),lt=db.tasks.filter(t=>t.goal===g.id),ld=lt.filter(t=>t.st==='done').length,pj=db.projects.find(x=>x.id===g.proj),st=Math.max(1,Math.round(g.target/20*10)/10);
+ return h`<div class="cd" key=${g.id}><div class="rw"><div><strong>${g.title}</strong><div class="ds">${g.type} · ${fd(g.end)}까지</div></div><div class="ta"><button onClick=${()=>a.form('goals',g)} aria-label="수정"><${Ic} n="Pencil" s=${15}/></button><button onClick=${()=>a.del('goals',g.id)} aria-label="삭제"><${Ic} n="Trash2" s=${15}/></button></div></div>
+ ${g.desc&&h`<div class="ds">${g.desc}</div>`}<div class="rw" style=${{marginTop:12}}><span class="ds">${g.cur} / ${g.target}</span><strong>${p}%</strong></div><${Prog} v=${p} c=${p>=100?'var(--ok)':'var(--ac)'}/>
+ <div class="rw" style=${{marginTop:12}}><div class="cp" style=${{margin:0}}>${pj&&h`<span class="ch" style=${{color:pj.color}}>${pj.name}</span>`}<span class="ch">연결된 할 일 ${ld}/${lt.length}</span></div><div style=${{display:'flex',gap:6}}><button class="ib" onClick=${()=>a.goalStep(g.id,-st)} aria-label="감소"><${Ic} n="Minus" s=${15}/></button><button class="ib" onClick=${()=>a.goalStep(g.id,st)} aria-label="증가"><${Ic} n="Plus" s=${15}/></button></div></div></div>`})}</div>`:h`<${Em} t="목표를 만들어 보세요." add=${()=>a.form('goals',{})} l="목표 추가"/>`}`;
+}
+
+function Projects({db,a}){
+ const [sel,setSel]=useState(null),pj=db.projects.find(p=>p.id===sel),prog=p=>{const ts=db.tasks.filter(t=>t.proj===p.id);return{ts,pc:ts.length?Math.round(ts.filter(t=>t.st==='done').length/ts.length*100):0}};
+ if(pj){const{ts,pc}=prog(pj);return h`<div class="ph"><button class="ib" onClick=${()=>setSel(null)} aria-label="뒤로"><${Ic} n="ChevronLeft"/></button><h1>${pj.name}</h1><button class="bt g" onClick=${()=>a.form('projects',pj)}><${Ic} n="Pencil" s=${15}/>수정</button><button class="bt" onClick=${()=>a.form('tasks',{proj:pj.id})}><${Ic} n="Plus" s=${15}/>할 일 추가</button></div>
+ <div class="cd sx"><div class="pr"><div class="pi" style=${{background:pj.color}}><${Ic} n=${pj.icon} s=${20}/></div><div style=${{flex:1}}><div class="ds">${pj.desc}</div><div class="cp"><span class="ch">${pj.status}</span><span class="ch">${fd(pj.start)} – ${fd(pj.deadline)}</span><span class="ch">할 일 ${ts.length}개</span></div></div><strong style=${{fontSize:24}}>${pc}%</strong></div><${Prog} v=${pc} c=${pj.color}/></div>
+ <${TL} items=${ts} db=${db} a=${a} add=${()=>a.form('tasks',{proj:pj.id})} msg="연결된 할 일이 없어요."/>`}
+ return h`<div class="ph"><h1>프로젝트</h1><button class="bt" onClick=${()=>a.form('projects',{})}><${Ic} n="Plus" s=${15}/>새 프로젝트</button></div>
+ ${db.projects.length?h`<div class="g gc">${db.projects.map(p=>{const{ts,pc}=prog(p);return h`<div class="cd" key=${p.id}><div class="pr"><div class="pi" style=${{background:p.color}}><${Ic} n=${p.icon} s=${20}/></div><div style=${{flex:1}}><strong>${p.name}</strong><div class="ds">${p.desc}</div></div><button class="ib" onClick=${()=>a.del('projects',p.id)} aria-label="삭제"><${Ic} n="Trash2" s=${15}/></button></div>
+ <div class="rw" style=${{marginTop:14}}><span class="ds">${p.status} · ${fd(p.deadline)} 마감 · 할 일 ${ts.length}개</span><strong>${pc}%</strong></div><${Prog} v=${pc} c=${p.color}/><button class="bt g" style=${{marginTop:12}} onClick=${()=>setSel(p.id)}>상세 보기</button></div>`})}</div>`:h`<${Em} t="프로젝트가 없어요." add=${()=>a.form('projects',{})} l="프로젝트 추가"/>`}`;
+}
+
+function Focus({db,a,up,toast}){
+ const fs=db.fset,[mode,setMode]=useState('w'),[end,setEnd]=useState(0),[rem,setRem]=useState(fs.w*60),[now,setNow]=useState(Date.now()),[tk,setTk]=useState(''),run=end>0,left=run?Math.max(0,Math.ceil((end-now)/1000)):rem;
+ useEffect(()=>{if(!run)return;const i=setInterval(()=>setNow(Date.now()),250);return()=>clearInterval(i)},[run]);
+ useEffect(()=>{if(!run)setRem(fs[mode]*60)},[fs.w,fs.s,fs.l,mode]);
+ useEffect(()=>{if(run&&left<=0)finish()},[left,run]);
+ const finish=()=>{setEnd(0);if(mode==='w'){const n=db.focus.filter(x=>x.d===TD).length+1;up(d=>({...d,focus:[...d.focus,{id:uid(),d:TD,min:fs.w,task:tk}]}));const nx=n%4===0?'l':'s';toast('집중 세션을 완료했어요! 잠시 쉬어 가세요','Timer');setMode(nx);setRem(fs[nx]*60)}else{toast('휴식이 끝났어요. 다시 집중해 볼까요?','Timer');setMode('w');setRem(fs.w*60)}};
+ const sm=(m)=>{setEnd(0);setMode(m)},tm=db.focus.filter(x=>x.d===TD),cur=db.tasks.find(t=>t.id===tk);
+ const sf=k=>e=>up(d=>({...d,fset:{...d.fset,[k]:Math.min(120,Math.max(1,+e.target.value||1))}}));
+ return h`<div class="ph"><h1>집중 모드</h1></div><div class="cd" style=${{padding:'30px 18px',textAlign:'center'}}>
+ <div class="tabs" style=${{justifyContent:'center'}}>${[['w','집중'],['s','짧은 휴식'],['l','긴 휴식']].map(([m,l])=>h`<button key=${m} class=${'tab'+(mode===m?' on':'')} onClick=${()=>sm(m)}>${l}</button>`)}</div>
+ <div class="tm">${pad(Math.floor(left/60))}:${pad(left%60)}</div><div class="ds" style=${{margin:'4px 0 16px'}}>${cur?'현재 작업: '+cur.title:'집중할 작업을 선택해 보세요'}</div>
+ <select class="in" style=${{maxWidth:320}} value=${tk} onChange=${e=>setTk(e.target.value)}><option value="">작업 선택 안 함</option>${db.tasks.filter(t=>t.st!=='done').map(t=>h`<option key=${t.id} value=${t.id}>${t.title}</option>`)}</select>
+ <div class="rw" style=${{justifyContent:'center',margin:'18px 0'}}><button class="bt" onClick=${()=>run?(setRem(left),setEnd(0)):(setNow(Date.now()),setEnd(Date.now()+rem*1000))}><${Ic} n=${run?'Pause':'Play'} s=${15}/>${run?'일시 정지':rem<fs[mode]*60?'재시작':'시작'}</button><button class="bt g" onClick=${()=>{setEnd(0);setRem(fs[mode]*60)}}><${Ic} n="RotateCcw" s=${15}/>초기화</button></div>
+ <div class="ds">오늘 집중 ${tm.reduce((s,x)=>s+x.min,0)}분 · 세션 ${tm.length}회</div></div>
+ <div class="cd" style=${{marginTop:14}}><h3>시간 설정 (분)</h3><div class="g g3">${[['w','집중'],['s','짧은 휴식'],['l','긴 휴식']].map(([k,l])=>h`<div key=${k}><label class="ds">${l}</label><input class="in" type="number" min="1" max="120" value=${fs[k]} onInput=${sf(k)}/></div>`)}</div></div>`;
+}
+
+function Review({db,up,toast}){
+ const [d,setD]=useState(TD),rv=db.reviews[d]||{},set=(k,v)=>up(x=>({...x,reviews:{...x.reviews,[d]:{...(x.reviews[d]||{}),[k]:v}}})),hist=Object.keys(db.reviews).filter(k=>Object.values(db.reviews[k]).some(Boolean)).sort().reverse();
+ const F=[['best','오늘 가장 잘한 일'],['regret','오늘 아쉬웠던 점'],['learned','오늘 새롭게 배운 것'],['tomorrow','내일 꼭 해야 할 일']];
+ return h`<div class="ph"><h1>하루 마무리</h1><input class="in" type="date" style=${{width:'auto'}} value=${d} onChange=${e=>e.target.value&&setD(e.target.value)}/></div>
+ <div class="g g2"><div class="cd"><div class="ds" style=${{marginBottom:8}}>작성 내용은 자동으로 저장돼요.</div><label class="ds">오늘의 기분</label><div class="rw" style=${{justifyContent:'flex-start',margin:'4px 0 10px'}}>${MOOD.map(m=>h`<button key=${m} class="ib" style=${rv.mood===m?{borderColor:'var(--ac)',background:'var(--as)'}:{}} onClick=${()=>set('mood',m)} aria-label=${'기분 '+m}>${m}</button>`)}</div>
+ ${F.map(([k,l])=>h`<div key=${k} style=${{marginBottom:10}}><label class="ds">${l}</label><input class="in" value=${rv[k]||''} onInput=${e=>set(k,e.target.value)}/></div>`)}<label class="ds">자유로운 일기</label><textarea class="in" rows="6" value=${rv.diary||''} onInput=${e=>set('diary',e.target.value)}></textarea></div>
+ <div class="cd"><h3>지난 기록</h3>${hist.length?hist.map(k=>h`<button key=${k} class="tk" style=${{width:'100%',marginBottom:8,textAlign:'left'}} onClick=${()=>setD(k)}><span>${db.reviews[k].mood||'📝'}</span><div class="tb"><strong>${fd(k)}</strong><div class="ds">${db.reviews[k].best||db.reviews[k].diary||'기록'}</div></div></button>`):h`<div class="ds">아직 작성한 기록이 없어요.</div>`}</div></div>`;
+}
+
+function Insights({db}){
+ const tk=db.tasks,dn=tk.filter(t=>t.st==='done'&&t.doneAt),cnt=(a,b)=>dn.filter(t=>t.doneAt>=a&&t.doneAt<=b).length;
+ const d14=Array.from({length:14},(_,i)=>{const k=plus(i-13);return{l:+k.slice(8),v:dn.filter(t=>t.doneAt===k).length,hl:k===TD}}),wk=Array.from({length:4},(_,i)=>({l:(4-i-1)?(4-i-1)+'주 전':'이번 주',v:cnt(plus(-7*(3-i)-6),plus(-7*(3-i))),hl:i===3}));
+ const mo=Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-(5-i));const p=ymd(d).slice(0,7);return{l:(d.getMonth()+1)+'월',v:dn.filter(t=>t.doneAt.slice(0,7)===p).length,hl:i===5}});
+ const fc=Array.from({length:7},(_,i)=>{const k=plus(i-6);return{l:DW[dow(k)],v:db.focus.filter(x=>x.d===k).reduce((s,x)=>s+x.min,0),hl:k===TD}}),fm=db.focus.filter(x=>x.d.slice(0,7)===TD.slice(0,7)).reduce((s,x)=>s+x.min,0);
+ const wd=DW.map((l,i)=>({l,v:dn.filter(t=>dow(t.doneAt)===i).length})),best=wd.reduce((x,y)=>y.v>x.v?y:x,wd[0]);
+ const cd=CATS.map(c=>({l:c,v:tk.filter(t=>t.cat===c).length})),cm=Math.max(1,...cd.map(x=>x.v)),tw=cnt(plus(-6),TD),lw=cnt(plus(-13),plus(-7));
+ const hr=db.habits.length?Math.round(db.habits.reduce((s,x)=>s+x.days.filter(d=>d>=plus(-6)).length/7,0)/db.habits.length*100):null;
+ const ins=[];if(dn.length<3)ins.push('데이터가 아직 부족해요. 할 일을 더 완료하면 인사이트가 나타나요.');else{ins.push(lw>0?'최근 7일 동안 지난 7일보다 완료한 작업이 '+Math.abs(Math.round((tw-lw)/lw*100))+'% '+(tw>=lw?'증가':'감소')+'했습니다.':'지난 주 비교 데이터가 아직 부족해요.');if(best.v)ins.push('가장 생산성이 높았던 요일은 '+best.l+'요일입니다.')}
+ ins.push(fm?'이번 달에는 총 '+(fm/60).toFixed(1)+'시간을 집중 활동에 사용했습니다.':'아직 집중 세션 기록이 없어요.');
+ return h`<div class="ph"><h1>생산성 분석</h1></div><div class="cd sx" style=${{background:'var(--as)'}}><h3>인사이트</h3>${ins.map((t,i)=>h`<div key=${i} style=${{padding:'3px 0'}}>💡 ${t}</div>`)}</div>
+ <div class="g g4 sx">${[['전체 작업',tk.length],['완료',tk.filter(t=>t.st==='done').length],['미완료',tk.filter(t=>t.st!=='done').length],['기한 초과',tk.filter(od).length],['평균 완료율',tk.length?Math.round(tk.filter(t=>t.st==='done').length/tk.length*100)+'%':'-'],['총 집중 시간',db.focus.length?(db.focus.reduce((s,x)=>s+x.min,0)/60).toFixed(1)+'시간':'기록 없음'],['습관 달성률(주간)',hr==null?'-':hr+'%'],['이번 주 완료',tw]].map(([l,v])=>h`<div class="cd kp" key=${l}><span>${l}</span><strong style=${{fontSize:typeof v==='string'&&v.length>5?18:26}}>${v}</strong></div>`)}</div>
+ <div class="g ge sx"><div class="cd"><h3>일별 완료 작업 (14일)</h3><${Bars} d=${d14}/></div><div class="cd"><h3>주간 생산성</h3><${Bars} d=${wk} c="var(--ok)"/></div><div class="cd"><h3>월간 활동</h3><${Bars} d=${mo} c="var(--wn)"/></div>
+ <div class="cd"><h3>집중 시간 분석 (분, 7일)</h3>${db.focus.length?h`<${Bars} d=${fc} c="#d6619a"/>`:h`<div class="ds">아직 집중 세션 기록이 없어요.</div>`}</div></div>
+ <div class="cd"><h3>카테고리별 작업 분포</h3>${cd.map(x=>h`<div key=${x.l} style=${{margin:'8px 0'}}><div class="rw"><span>${x.l}</span><span class="ds">${x.v}개</span></div><${Prog} v=${x.v/cm*100} c=${ECL[x.l==='공부'?'공부':x.l]}/></div>`)}</div>`;
+}
+
+function Search({db,q,a}){
+ const k=q.trim().toLowerCase(),m=s=>(s||'').toLowerCase().includes(k);
+ const R=[['할 일',db.tasks.filter(t=>m(t.title)||m(t.desc)||m(t.tags),),t=>h`<${Row} key=${t.id} t=${t} db=${db} a=${a}/>`],['일정',db.events.filter(e=>m(e.title)||m(e.place)||m(e.desc)),e=>h`<${EvRow} key=${e.id} e=${e} k=${e.date} db=${db} a=${a}/>`],
+ ['프로젝트',db.projects.filter(p=>m(p.name)||m(p.desc)),p=>h`<div class="tk" key=${p.id}><strong>${p.name}</strong><span class="ds">${p.status}</span></div>`],['목표',db.goals.filter(g=>m(g.title)||m(g.desc)),g=>h`<div class="tk" key=${g.id}><strong>${g.title}</strong><span class="ds">${g.cur}/${g.target}</span></div>`],
+ ['메모',[...db.tasks.filter(t=>m(t.notes)).map(t=>({id:t.id,t:t.title,n:t.notes})),...db.events.filter(e=>m(e.notes)).map(e=>({id:e.id,t:e.title,n:e.notes})),...Object.entries(db.reviews).filter(([,r])=>m(r.diary)).map(([d,r])=>({id:d,t:fd(d)+' 일기',n:r.diary}))],x=>h`<div class="tk" key=${x.id}><div><strong>${x.t}</strong><div class="ds">${x.n}</div></div></div>`]].filter(r=>r[1].length);
+ return h`<div class="ph"><h1>“${q}” 검색 결과</h1></div>${R.length?R.map(([l,it,f])=>h`<div key=${l} class="sx"><h3>${l} (${it.length})</h3><div class="ls">${it.map(f)}</div></div>`):h`<${Em} t="검색 결과가 없어요."/>`}`;
+}
+
+function Settings({db,up,reset}){
+ const [c,setC]=useState(false),p=(k,v)=>up(d=>({...d,prefs:{...d.prefs,[k]:v}})),Tg=({k,l})=>h`<div class="rw" style=${{padding:'7px 0'}}><span>${l}</span><button class=${'tab'+(db.prefs[k]?' on':'')} onClick=${()=>p(k,!db.prefs[k])}>${db.prefs[k]?'켜짐':'꺼짐'}</button></div>`;
+ return h`<div class="ph"><h1>설정</h1></div><div class="cd" style=${{maxWidth:560}}><label class="ds">이름</label><input class="in" value=${db.prefs.name} onInput=${e=>p('name',e.target.value)}/>
+ <div class="rw" style=${{padding:'12px 0'}}><span>테마</span><div>${[['light','라이트'],['dark','다크']].map(([v,l])=>h`<button key=${v} class=${'tab'+(db.prefs.theme===v?' on':'')} onClick=${()=>p('theme',v)}>${l}</button>`)}</div></div>
+ <div class="rw" style=${{padding:'7px 0'}}><span>시간 표시 형식</span><div>${[[true,'24시간'],[false,'12시간']].map(([v,l])=>h`<button key=${l} class=${'tab'+(db.prefs.t24===v?' on':'')} onClick=${()=>p('t24',v)}>${l}</button>`)}</div></div>
+ <div class="rw" style=${{padding:'7px 0'}}><span>주 시작 요일</span><div>${[[0,'일요일'],[1,'월요일']].map(([v,l])=>h`<button key=${l} class=${'tab'+(db.prefs.ws===v?' on':'')} onClick=${()=>p('ws',v)}>${l}</button>`)}</div></div>
+ <div class="rw" style=${{padding:'7px 0'}}><span>하루 목표 (완료 할 일 수)</span><input class="in" type="number" min="1" style=${{width:80}} value=${db.prefs.dg} onInput=${e=>p('dg',Math.max(1,+e.target.value||1))}/></div>
+ <div class="sc" style=${{padding:'10px 0 2px'}}>알림 설정 (앱 안에서만 표시돼요)</div><${Tg} k="nEv" l="일정 시작 알림"/><${Tg} k="nDue" l="마감일·기한 초과 알림"/><${Tg} k="nGoal" l="목표 달성 알림"/><${Tg} k="nHabit" l="습관 완료 알림"/>
+ <div class="ds" style=${{marginTop:12}}>모든 데이터는 이 브라우저의 localStorage에만 저장돼요. 푸시 알림과 기기 간 동기화는 지원하지 않아요.</div>
+ <button class=${'bt '+(c?'d':'g')} style=${{marginTop:14}} onClick=${()=>c?(reset(),setC(false)):setC(true)}>${c?'정말 초기화할까요? 한 번 더 누르세요':'데이터 초기화'}</button></div>`;
+}
+
+function App(){
+ const [db,setDb]=useState(load),[page,setPage]=useState('dash'),[q,setQ]=useState(''),[col,setCol]=useState(false),[fm,setFm]=useState(null),[bell,setBell]=useState(false),[more,setMore]=useState(false),[toasts,setToasts]=useState([]);
+ const sr=useRef(),n=useNow(60000),up=fn=>setDb(fn);
+ useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}document.documentElement.dataset.theme=db.prefs.theme},[db]);
+ const toast=(m,ic='CheckCircle2')=>{const id=uid();setToasts(t=>[...t,{id,m,ic}]);setTimeout(()=>setToasts(t=>t.filter(x=>x.id!==id)),2600)};
+ const fx=t=>({...t,doneAt:t.st==='done'?(t.doneAt||TD):''}),LB={tasks:'할 일',events:'일정',habits:'습관',goals:'목표',projects:'프로젝트'};
+ const mt=(id,fn)=>up(d=>({...d,tasks:d.tasks.map(t=>t.id===id?fn(t):t)})),find=id=>db.tasks.find(t=>t.id===id);
+ const a={
+  form:(c,init)=>setFm({c,init:{...SCH(db)[c].def,...init}}),
+  save:(c,o)=>{const nw=!o.id,v=c==='tasks'?fx(o):c==='goals'?{...o,target:+o.target,cur:+o.cur||0}:o;up(d=>({...d,[c]:nw?[{...v,id:uid(),...(c==='tasks'?{created:TD,fav:false}:{})},...d[c]]:d[c].map(x=>x.id===o.id?v:x)}));toast(LB[c]+(nw?'을(를) 추가했어요':'을(를) 수정했어요'),nw?'Plus':'Pencil');setFm(null)},
+  del:(c,id)=>{up(d=>({...d,[c]:d[c].filter(x=>x.id!==id)}));toast(LB[c]+'을(를) 삭제했어요','Trash2')},
+  toggle:id=>{const dn=find(id).st==='done';mt(id,x=>({...x,st:dn?'todo':'done',doneAt:dn?'':TD}));toast(dn?'완료를 취소했어요':'할 일을 완료했어요 🎉')},
+  move:(id,s)=>{if(!find(id))return;mt(id,x=>({...x,st:s,doneAt:s==='done'?TD:''}));toast('"'+ST[s]+'" 상태로 변경했어요','ArrowRight')},
+  fav:id=>mt(id,x=>({...x,fav:!x.fav})),
+  dup:id=>{const t=find(id);up(d=>({...d,tasks:[{...t,id:uid(),title:t.title+' (복사본)',st:'todo',doneAt:'',created:TD},...d.tasks]}));toast('할 일을 복제했어요','Copy')},
+  dup2:e=>{up(d=>({...d,events:[...d.events,{...e,id:uid(),title:e.title+' (복사본)'}]}));toast('일정을 복제했어요','Copy')},
+  moveEv:(e,k)=>{const nk=plus(1,new Date(k+'T00:00'));up(d=>({...d,events:d.events.map(x=>x.id===e.id?{...x,date:e.rep==='none'?nk:x.date}:x)}));toast(e.rep==='none'?'일정을 다음 날로 옮겼어요':'반복 일정은 수정에서 날짜를 바꿔 주세요','ArrowRight')},
+  habit:(id,d0)=>{const x=db.habits.find(y=>y.id===id),has=x.days.includes(d0);up(d=>({...d,habits:d.habits.map(y=>y.id===id?{...y,days:has?y.days.filter(z=>z!==d0):[...y.days,d0]}:y)}));if(!has)toast('"'+x.name+'" 체크 완료!','Flame')},
+  goalStep:(id,s)=>{const g=db.goals.find(x=>x.id===id),v=Math.max(0,Math.round((g.cur+s)*10)/10);up(d=>({...d,goals:d.goals.map(x=>x.id===id?{...x,cur:v}:x)}));if(v>=g.target&&g.cur<g.target)toast('목표를 달성했어요! 🎉','Target')}
+ };
+ useEffect(()=>{const k=e=>{if(e.key==='Escape'){setFm(null);setBell(false);setMore(false)}if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)||fm)return;if(e.key==='n'||e.key==='N'){e.preventDefault();a.form('tasks',{})}if(e.key==='/'){e.preventDefault();sr.current&&sr.current.focus()}};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)});
+ const nt=pad(n.getHours())+':'+pad(n.getMinutes()),P=db.prefs,hd=new Set(db.habits.filter(x=>x.days.includes(TD)).map(x=>x.id));
+ const al=[...(P.nEv?evOn(db,TD).filter(e=>e.start>=nt).map(e=>({id:'ev'+e.id+TD,i:'CalendarClock',t:'일정 시작 · '+ftm(e.start,P.t24)+' '+e.title})):[]),
+  ...(P.nDue?db.tasks.filter(t=>t.st!=='done'&&t.due&&t.due<=plus(1)).map(t=>({id:'t'+t.id+TD,i:od(t)?'AlertCircle':'Clock',t:(od(t)?'기한 초과 · ':t.due===TD?'오늘 마감 · ':'내일 마감 · ')+t.title})):[]),
+  ...(P.nGoal?db.goals.filter(g=>g.cur>=g.target).map(g=>({id:'g'+g.id,i:'Target',t:'목표 달성 · '+g.title})):[]),
+  ...(P.nHabit?db.habits.filter(x=>hd.has(x.id)).map(x=>({id:'h'+x.id+TD,i:'Flame',t:'습관 완료 · '+x.name})):[])].filter(x=>!db.nf.del.includes(x.id));
+ const unread=al.filter(x=>!db.nf.read.includes(x.id)).length,nf=fn=>up(d=>({...d,nf:fn(d.nf)}));
+ const NV=[['메인',[['dash','LayoutDashboard','대시보드'],['today','CalendarCheck','오늘의 일정'],['cal','CalendarDays','캘린더'],['tasks','ListTodo','전체 할 일']]],['관리',[['habits','Flame','습관 관리'],['goals','Target','목표 관리'],['proj','FolderKanban','프로젝트'],['focus','Timer','집중 모드']]],['기록',[['review','BookOpen','하루 마무리'],['insights','BarChart3','생산성 분석']]]];
+ const go=p=>{setPage(p);setQ('');setMore(false);setBell(false)},BN=[['dash','LayoutDashboard','홈'],['today','CalendarCheck','일정'],['tasks','ListTodo','할 일'],['habits','Flame','습관']];
+ return h`<div class="app"><aside class=${'sd'+(col?' c':'')}><div class="logo"><i><${Ic} n="Hourglass" s=${18}/></i><span class="lb">MOMENT</span></div>
+ ${NV.map(([s,it])=>h`<div key=${s}><div class="sc lb">${s}</div>${it.map(([k,i,l])=>h`<button key=${k} class=${'nv'+(page===k&&!q?' on':'')} onClick=${()=>go(k)} title=${l}><${Ic} n=${i}/><span class="lb">${l}</span></button>`)}</div>`)}
+ <div style=${{flex:1}}></div><button class=${'nv'+(page==='set'?' on':'')} onClick=${()=>go('set')} title="설정"><${Ic} n="Settings"/><span class="lb">설정</span></button>
+ <div class="nv" style=${{cursor:'default'}}><div class="av">${(P.name||'?')[0]}</div><span class="lb">${P.name}</span></div><button class="nv" onClick=${()=>setCol(!col)} title="사이드바 접기"><${Ic} n="PanelLeft"/><span class="lb">사이드바 접기</span></button></aside>
+ <div class="mn"><div class="tp"><div class="sr"><${Ic} n="Search" s=${16}/><input ref=${sr} class="in" placeholder="검색  ( / )" value=${q} onInput=${e=>setQ(e.target.value)}/></div><div style=${{flex:1}}></div>
+ <button class="bt" onClick=${()=>a.form('tasks',{})}><${Ic} n="Plus" s=${15}/><span class="hm">빠른 추가</span></button>
+ <div style=${{position:'relative'}}><button class="ib" onClick=${()=>setBell(!bell)} aria-label="알림"><${Ic} n="Bell"/>${unread>0&&h`<b>${unread}</b>`}</button>
+ ${bell&&h`<div class="cd pn"><div class="rw"><h3 style=${{margin:0}}>알림 센터</h3><button class="ch" onClick=${()=>nf(f=>({...f,read:al.map(x=>x.id)}))}>모두 읽음</button></div>${al.length?al.map(x=>h`<div class="rw" key=${x.id} style=${{padding:'8px 0',borderBottom:'1px solid var(--bd)',opacity:db.nf.read.includes(x.id)?.55:1}}><button class="pr" style=${{textAlign:'left',gap:8}} onClick=${()=>nf(f=>({...f,read:[...f.read,x.id]}))}><${Ic} n=${x.i} s=${15}/><span style=${{fontSize:13.5}}>${x.t}</span></button><button class="ta" onClick=${()=>nf(f=>({...f,del:[...f.del,x.id]}))} aria-label="삭제"><${Ic} n="X" s=${14}/></button></div>`):h`<div class="ds" style=${{marginTop:8}}>새로운 알림이 없어요.</div>`}</div>`}</div>
+ <button class="ib" onClick=${()=>up(d=>({...d,prefs:{...d.prefs,theme:d.prefs.theme==='dark'?'light':'dark'}}))} aria-label="테마 전환"><${Ic} n=${P.theme==='dark'?'Sun':'Moon'}/></button>
+ <button class="ib" onClick=${()=>go('set')} aria-label="프로필 및 설정"><div class="av" style=${{width:28,height:28,fontSize:13}}>${(P.name||'?')[0]}</div></button></div>
+ <div class="pg" key=${page+(q?'q':'')}>${q.trim()?h`<${Search} db=${db} q=${q} a=${a}/>`:h`<div>
+ ${page==='dash'&&h`<${Dash} db=${db} a=${a} go=${go}/>`}${page==='today'&&h`<${Today} db=${db} a=${a}/>`}${page==='cal'&&h`<${Cal} db=${db} a=${a}/>`}${page==='tasks'&&h`<${Tasks} db=${db} a=${a}/>`}
+ ${page==='habits'&&h`<${Habits} db=${db} a=${a}/>`}${page==='goals'&&h`<${Goals} db=${db} a=${a}/>`}${page==='proj'&&h`<${Projects} db=${db} a=${a}/>`}${page==='focus'&&h`<${Focus} db=${db} a=${a} up=${up} toast=${toast}/>`}
+ ${page==='review'&&h`<${Review} db=${db} up=${up} toast=${toast}/>`}${page==='insights'&&h`<${Insights} db=${db}/>`}${page==='set'&&h`<${Settings} db=${db} up=${up} reset=${()=>{setDb(SEED());toast('샘플 데이터로 초기화했어요','RotateCcw')}}/>`}</div>`}</div></div>
+ <nav class="bn">${BN.map(([k,i,l])=>h`<button key=${k} class=${page===k?'on':''} onClick=${()=>go(k)}><${Ic} n=${i} s=${20}/>${l}</button>`)}<button class=${more?'on':''} onClick=${()=>setMore(!more)}><${Ic} n="Menu" s=${20}/>더보기</button></nav>
+ ${more&&h`<div class="ov" style=${{alignItems:'end',zIndex:45}} onClick=${()=>setMore(false)}><div class="cd" style=${{width:'100%',marginBottom:70}} onClick=${e=>e.stopPropagation()}>${[['cal','CalendarDays','캘린더'],['goals','Target','목표 관리'],['proj','FolderKanban','프로젝트'],['focus','Timer','집중 모드'],['review','BookOpen','하루 마무리'],['insights','BarChart3','생산성 분석'],['set','Settings','설정']].map(([k,i,l])=>h`<button key=${k} class="nv" onClick=${()=>go(k)}><${Ic} n=${i}/>${l}</button>`)}</div></div>`}
+ ${fm&&(()=>{const S=SCH(db)[fm.c];return h`<${Form} title=${(fm.init.id?'':'새 ')+S.t+(fm.init.id?' 수정':'')} fields=${S.f} init=${fm.init} check=${S.chk} onSave=${o=>a.save(fm.c,o)} onClose=${()=>setFm(null)}/>`})()}
+ <div class="ts">${toasts.map(t=>h`<div class="to" key=${t.id}><${Ic} n=${t.ic} s=${15}/>${t.m}</div>`)}</div></div>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h`<${App}/>`);
+</script></body>
+<a href="./aura.html"><h1>aura이동하기</h1></a</html>
